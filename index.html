@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Frank Aja | Project Manager & Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f8f5f0;
+    --gold: #b8862e;
+    --gold-light: #d4a94a;
+    --slate: #1c2536;
+    --slate-mid: #2d3a52;
+    --muted: #6b7280;
+    --border: #e0dbd2;
+    --accent-teal: #1a6b6b;
+    --accent-warm: #c44f2c;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(248,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--slate);
+  }
+  nav .logo span { color: var(--gold); }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav ul li a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--slate);
+    color: var(--paper) !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    background: var(--slate);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(ellipse at center, rgba(184,134,46,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: 'PM';
+    position: absolute;
+    bottom: -4rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 0.3rem;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: rgba(248,245,240,0.6);
+    max-width: 38ch;
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.8rem;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(184,134,46,0.4);
+    border-radius: 2px;
+    color: var(--gold-light);
+    background: rgba(184,134,46,0.06);
+  }
+  .hero-ctas { display: flex; gap: 1rem; }
+  .btn-primary {
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--white);
+    padding: 0.75rem 1.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    text-decoration: none;
+    border: 1px solid rgba(248,245,240,0.3);
+    color: var(--paper);
+    padding: 0.75rem 1.8rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-block { text-align: right; }
+  .stat-block .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1;
+    display: block;
+  }
+  .stat-block .num span { color: var(--gold); font-style: italic; }
+  .stat-block p {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(248,245,240,0.45);
+    margin-top: 0.3rem;
+  }
+  .stat-divider {
+    width: 1px;
+    height: 3rem;
+    background: rgba(248,245,240,0.15);
+    align-self: center;
+    margin: 0 auto;
+  }
+  .location-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(248,245,240,0.45);
+    text-transform: uppercase;
+    margin-top: auto;
+  }
+  .location-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5.5rem 3rem; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 4rem;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--slate);
+    margin-bottom: 0.8rem;
+  }
+  .section-heading em { font-style: italic; color: var(--gold); }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 55ch;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-body p {
+    font-size: 1rem;
+    color: #3a3a3a;
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+  .about-body p strong { color: var(--slate); font-weight: 600; }
+  .about-sidebar {}
+  .about-sidebar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-list { list-style: none; margin-bottom: 2.5rem; }
+  .cert-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--slate);
+  }
+  .cert-list li:last-child { border-bottom: none; }
+  .cert-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+  .cert-link:hover { opacity: 0.75; }
+  .cert-link:hover .cert-icon { background: var(--gold); color: var(--white); }
+  .cert-icon {
+    width: 26px; height: 26px;
+    border-radius: 4px;
+    background: var(--slate);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cert-list li .cert-body { flex: 1; }
+  .cert-list li .cert-body strong { display: block; font-size: 0.82rem; }
+  .cert-list li .cert-body span { font-size: 0.72rem; color: var(--muted); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--paper); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2rem 1.8rem;
+    border-radius: 3px;
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .skill-card:hover {
+    box-shadow: 0 8px 32px rgba(28,37,54,0.08);
+    transform: translateY(-3px);
+  }
+  .skill-card .icon {
+    width: 44px; height: 44px;
+    background: var(--slate);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+  }
+  .skill-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.6rem;
+  }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.6rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* ── PROJECT LINKS ── */
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184,134,46,0.35);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--gold); border-color: var(--gold); }
+  .project-link::after { content: ' →'; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--slate); }
+  #projects .section-heading { color: var(--paper); }
+  #projects .section-sub { color: rgba(248,245,240,0.5); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--slate-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2.2rem 2rem;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .project-card:hover {
+    border-color: rgba(184,134,46,0.4);
+    transform: translateY(-3px);
+  }
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(184,134,46,0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .project-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--paper);
+    margin-bottom: 0.6rem;
+    line-height: 1.25;
+  }
+  .project-employer {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .project-card p {
+    font-size: 0.87rem;
+    color: rgba(248,245,240,0.55);
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .project-outcomes { list-style: none; margin-bottom: 1.5rem; }
+  .project-outcomes li {
+    font-size: 0.82rem;
+    color: rgba(248,245,240,0.65);
+    padding: 0.35rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .project-outcomes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+  .meta-chip {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(248,245,240,0.4);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -2.55rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 3px rgba(184,134,46,0.2);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.1rem;
+    line-height: 1.2;
+  }
+  .timeline-company {
+    font-size: 0.8rem;
+    color: var(--accent-teal);
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .timeline-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .timeline-highlights {
+    list-style: none;
+    margin-top: 0.8rem;
+  }
+  .timeline-highlights li {
+    font-size: 0.84rem;
+    color: #4a5568;
+    padding: 0.28rem 0;
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .timeline-highlights li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.6rem;
+    top: 0.42rem;
+  }
+
+  /* ── BLOG ── */
+  #blog { background: var(--paper); }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.2s;
+    cursor: pointer;
+  }
+  .blog-card:hover {
+    box-shadow: 0 8px 32px rgba(28,37,54,0.1);
+    transform: translateY(-3px);
+  }
+  .blog-cover {
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog-cover.teal { background: linear-gradient(135deg, #0f4a4a 0%, #1a6b6b 100%); }
+  .blog-cover.slate { background: linear-gradient(135deg, #1c2536 0%, #2d3a52 100%); }
+  .blog-cover.warm { background: linear-gradient(135deg, #5c2a18 0%, #c44f2c 100%); }
+  .blog-cover.gold { background: linear-gradient(135deg, #6b4a0d 0%, #b8862e 100%); }
+  .blog-cover.deep { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .blog-cover.forest { background: linear-gradient(135deg, #1b3a2d 0%, #2d5a45 100%); }
+  .blog-cover-deco {
+    position: absolute;
+    top: -1rem; right: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .blog-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(0,0,0,0.25);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .blog-content { padding: 1.4rem; }
+  .blog-date {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .blog-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+  .blog-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .blog-read {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+  }
+  .blog-read::after { content: '→'; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--slate);
+    text-align: center;
+  }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact .section-heading { color: var(--paper); }
+  #contact .section-sub { color: rgba(248,245,240,0.5); margin: 0 auto 3rem; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 3.5rem;
+  }
+  .contact-card {
+    background: var(--slate-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 1.8rem 1.5rem;
+    border-radius: 3px;
+    text-align: center;
+    transition: border-color 0.25s;
+  }
+  .contact-card:hover { border-color: rgba(184,134,46,0.4); }
+  .contact-card .c-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .contact-card h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .contact-card p {
+    font-size: 0.82rem;
+    color: rgba(248,245,240,0.55);
+  }
+  .contact-card a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .contact-card a:hover { color: var(--gold-light); }
+  .contact-bottom {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(14,14,14,0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 2.8rem 2.5rem;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(14,14,14,0.35);
+    animation: fadeUp 0.3s ease both;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.1rem; right: 1.4rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--muted);
+    line-height: 1;
+    transition: color 0.2s;
+    padding: 0;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+    line-height: 1.15;
+  }
+  .modal > p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.8rem; line-height: 1.65; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    background: var(--paper);
+    transition: border-color 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .modal .btn-submit {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.8rem;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .modal .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .modal-success {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .modal-success .success-icon { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .modal-success h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+  .modal-success p { font-size: 0.85rem; color: var(--muted); }
+  a.blog-read { text-decoration: none; }
+  a.blog-read:hover { color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(248,245,240,0.3);
+    text-align: center;
+    padding: 1.8rem 3rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  footer strong { color: var(--gold); font-weight: 500; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-text h1 { animation-delay: 0.25s; }
+  .hero-tagline { animation-delay: 0.4s; }
+  .hero-badges { animation-delay: 0.5s; }
+  .hero-ctas { animation-delay: 0.6s; }
+  .hero-stats { animation: fadeUp 0.8s 0.5s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-stats { align-items: flex-start; flex-direction: row; flex-wrap: wrap; margin-top: 3rem; }
+    .stat-block .num { font-size: 2.5rem; }
+    .about-grid,
+    .projects-grid,
+    .project-card.featured,
+    .skills-grid,
+    .blog-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Frank <span>Aja</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">PRINCE2 Practitioner · APM Certified · West Midlands, UK</div>
+    <h1>Onyebuchi<br /><em>"Frank"</em> Aja</h1>
+    <p class="hero-tagline">
+      Project Manager and Data Analyst delivering structured, results-driven projects across higher education, international enterprise systems, and digital transformation.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">PRINCE2 Practitioner</span>
+      <span class="badge">APM Certified</span>
+      <span class="badge">Agile Scrum Master</span>
+      <span class="badge">MSc · Distinction</span>
+      <span class="badge">Google Data Analytics</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-block">
+      <span class="num">5<span>+</span></span>
+      <p>Years of Experience</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-block">
+      <span class="num">4</span>
+      <p>Countries Delivered In</p>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-block">
+      <span class="num">500<span>+</span></span>
+      <p>Programme Participants</p>
+    </div>
+    <div class="location-chip">
+      <span class="dot"></span>
+      West Midlands, United Kingdom
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div class="about-body">
+      <h2 class="section-heading">Structured thinking,<br /><em>global delivery.</em></h2>
+      <p>
+        I am a results-focused Project Manager based in the West Midlands, UK, with over five years of experience delivering complex projects across higher education, data analytics, and international enterprise systems. I combine a rigorous methodological foundation with a practical, people-centred approach to delivery.
+      </p>
+      <p>
+        My work spans the full project lifecycle — from scoping and business case development to stakeholder engagement, risk management, and benefits realisation. I have coordinated multi-country enterprise systems rollouts across West Africa, led cultural diversity programmes involving seven national teams, and built data-driven reporting frameworks for institutional decision-making.
+      </p>
+      <p>
+        I hold an <strong>MSc in International Business with Data Analytics (Distinction)</strong> from Ulster University, and I volunteer with the <strong>APM West Midlands Regional Network</strong>, contributing to the professional development community in my region.
+      </p>
+    </div>
+    <div class="about-sidebar">
+      <h3>Certifications</h3>
+      <ul class="cert-list">
+        <li>
+          <a href="https://badges.peoplecert.org/Badge/en/2/E3D57BD4-392F-4B6B-98F4-ED64E543C064?503" target="_blank" class="cert-link">
+            <div class="cert-icon">P2</div>
+            <div class="cert-body">
+              <strong>PRINCE2 Practitioner</strong>
+              <span>AXELOS / PeopleCert · 7th Edition</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="cert-icon">APM</div>
+          <div class="cert-body">
+            <strong>APM Certified Practitioner</strong>
+            <span>Association for Project Management, UK</span>
+          </div>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1x36IRcvqW6Kp-Q3gKYpu8Wwr3lidIGEl/view" target="_blank" class="cert-link">
+            <div class="cert-icon">SM</div>
+            <div class="cert-body">
+              <strong>Agile Scrum Master</strong>
+              <span>SCRUMstudy</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="cert-icon">GDA</div>
+          <div class="cert-body">
+            <strong>Google Data Analytics Professional</strong>
+            <span>Google / Coursera</span>
+          </div>
+        </li>
+      </ul>
+      <h3>Education</h3>
+      <ul class="cert-list">
+        <li>
+          <div class="cert-icon">MSc</div>
+          <div class="cert-body">
+            <strong>MSc International Business with Data Analytics</strong>
+            <span>Ulster University · Distinction</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Core Competencies</div>
+  <h2 class="section-heading">What I <em>bring</em> to every project</h2>
+  <p class="section-sub">A disciplined blend of project governance, analytical rigour, and stakeholder leadership.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="icon">📋</div>
+      <h3>Project Governance</h3>
+      <p>Structuring projects with clear accountability, stage controls, and governance frameworks aligned to PRINCE2 and APM standards.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">PRINCE2</span>
+        <span class="skill-tag">Risk Management</span>
+        <span class="skill-tag">Business Cases</span>
+        <span class="skill-tag">Stage Planning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">📊</div>
+      <h3>Data Analytics</h3>
+      <p>Transforming raw data into actionable insight using visualisation tools and statistical methods to support evidence-based decisions.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">R / Python</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🌍</div>
+      <h3>International Delivery</h3>
+      <p>Delivering enterprise systems across multiple countries and cultures, coordinating distributed teams in complex, cross-border environments.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Multi-country</span>
+        <span class="skill-tag">Stakeholder Mapping</span>
+        <span class="skill-tag">Change Management</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🔄</div>
+      <h3>Agile & Scrum</h3>
+      <p>Running iterative sprints, facilitating standups, and managing backlogs to deliver value incrementally within fast-moving teams.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Scrum</span>
+        <span class="skill-tag">Sprint Planning</span>
+        <span class="skill-tag">Kanban</span>
+        <span class="skill-tag">Retrospectives</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🤝</div>
+      <h3>Stakeholder Engagement</h3>
+      <p>Building trust with senior leaders, national coordinators, and operational teams through structured communication and transparent reporting.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Highlight Reports</span>
+        <span class="skill-tag">Presentations</span>
+        <span class="skill-tag">Meeting Facilitation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="icon">🏫</div>
+      <h3>Higher Education PM</h3>
+      <p>Managing academic programmes, student experience initiatives, and compliance projects within a regulated higher education context.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Programme Delivery</span>
+        <span class="skill-tag">Compliance</span>
+        <span class="skill-tag">Quality Assurance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Projects</div>
+  <h2 class="section-heading">Delivered <em>outcomes,</em> not just outputs</h2>
+  <p class="section-sub">A selection of key projects from across my career — each representing real governance, real teams, and real results.</p>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED -->
+    <div class="project-card featured">
+      <div>
+        <span class="project-tag">International · Enterprise Systems</span>
+        <h3>Multi-Country Enterprise Systems Delivery — West Africa</h3>
+        <div class="project-employer">ITSS-Global</div>
+        <p>Led the cross-border delivery of enterprise IT and systems projects spanning four West African nations, coordinating distributed local teams, managing stakeholder relationships with government and institutional partners, and embedding structured change management to support adoption.</p>
+      </div>
+      <div>
+        <ul class="project-outcomes">
+          <li>Successfully coordinated project delivery across Burkina Faso, Sierra Leone, Gambia, and Guinea simultaneously</li>
+          <li>Established local stakeholder engagement protocols tailored to each national context</li>
+          <li>Applied PRINCE2 stage-gate controls to manage scope and mitigate risk across geographies</li>
+          <li>Produced project documentation aligned to international standards, including risk registers, highlight reports, and communications plans</li>
+        </ul>
+        <div class="project-meta">
+          <span class="meta-chip">PRINCE2</span>
+          <span class="meta-chip">Change Management</span>
+          <span class="meta-chip">Multi-country</span>
+          <span class="meta-chip">Enterprise Systems</span>
+          <span class="meta-chip">Stakeholder Engagement</span>
+        </div>
+        <a href="https://vistabankgroup.com/sl/personal-banking/" target="_blank" class="project-link">View Project</a>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="project-card">
+      <span class="project-tag">Programme · Higher Education</span>
+      <h3>Cultural Diversity & Inclusivity Programme</h3>
+      <div class="project-employer">QAHE Limited</div>
+      <p>Designed and coordinated a cross-national cultural inclusivity programme reaching over 500 participants, managing seven national coordinators across four continents including the UK, Nigeria, Bangladesh, Pakistan, Kenya, Mexico, and the USA.</p>
+      <ul class="project-outcomes">
+        <li>Coordinated 7 national teams across 7 countries simultaneously</li>
+        <li>Delivered programme to 500+ participants across diverse cultural contexts</li>
+        <li>Managed multi-strand communications and reporting to senior leadership</li>
+      </ul>
+      <div class="project-meta">
+        <span class="meta-chip">Programme Management</span>
+        <span class="meta-chip">Inclusivity</span>
+        <span class="meta-chip">Multi-stakeholder</span>
+      </div>
+      <a href="https://www.linkedin.com/posts/cultureanddiversity-culturalintelligence-ugcPost-7338934388149153793-99j6/" target="_blank" class="project-link">View Project</a>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="project-card">
+      <span class="project-tag">Data Analytics · Business Intelligence</span>
+      <h3>Data-Driven Business Analytics Projects</h3>
+      <div class="project-employer">Excelerate LLC</div>
+      <p>Delivered a portfolio of data analytics engagements, building dashboards, cleaning and processing datasets, and translating findings into strategic recommendations for business clients and internal leadership teams.</p>
+      <ul class="project-outcomes">
+        <li>Produced interactive business intelligence dashboards for performance tracking</li>
+        <li>Applied statistical analysis and data visualisation to surface actionable insights</li>
+        <li>Liaised with non-technical stakeholders to translate data findings into business decisions</li>
+      </ul>
+      <div class="project-meta">
+        <span class="meta-chip">Power BI</span>
+        <span class="meta-chip">SQL</span>
+        <span class="meta-chip">Data Visualisation</span>
+        <span class="meta-chip">Business Intelligence</span>
+      </div>
+      <a href="https://datastudio.google.com/u/0/reporting/b0f74235-590b-4ed0-8b1a-6503176a0992/page/uNGCE?s=v5jd6L-i3JI" target="_blank" class="project-link">View Project</a>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="project-card">
+      <span class="project-tag">Project Coordination · Consulting</span>
+      <h3>Project Coordination & Client Delivery</h3>
+      <div class="project-employer">Fairbridge Consulting</div>
+      <p>Provided project coordination support across a range of client engagements, managing schedules, tracking deliverables, facilitating stakeholder meetings, and preparing progress reports aligned to client governance requirements.</p>
+      <ul class="project-outcomes">
+        <li>Maintained project logs, action registers, and risk trackers across concurrent workstreams</li>
+        <li>Supported client-facing delivery with structured reporting and meeting facilitation</li>
+        <li>Contributed to quality assurance and lessons-learned reviews</li>
+      </ul>
+      <div class="project-meta">
+        <span class="meta-chip">Coordination</span>
+        <span class="meta-chip">Risk Registers</span>
+        <span class="meta-chip">Client Delivery</span>
+        <span class="meta-chip">Reporting</span>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="project-card">
+      <span class="project-tag">Research · Data Analytics · MSc</span>
+      <h3>MSc Dissertation — International Business & Data Analytics</h3>
+      <div class="project-employer">Ulster University</div>
+      <p>Conducted primary and secondary research for a distinction-level MSc dissertation combining international business theory with data analytics methodologies, producing evidence-based analysis and strategic recommendations.</p>
+      <ul class="project-outcomes">
+        <li>Applied quantitative and qualitative research methods to a complex business problem</li>
+        <li>Used analytical tools to process and visualise research data</li>
+        <li>Awarded Distinction — in the top tier of graduating cohort</li>
+      </ul>
+      <div class="project-meta">
+        <span class="meta-chip">Research Design</span>
+        <span class="meta-chip">Data Analytics</span>
+        <span class="meta-chip">International Business</span>
+        <span class="meta-chip">Distinction</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career History</div>
+  <h2 class="section-heading">Where I've <em>built</em> my craft</h2>
+  <p class="section-sub">A progressive career spanning consulting, international systems delivery, higher education, and data analytics.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2022 – Present</div>
+      <div class="timeline-role">Project Manager</div>
+      <div class="timeline-company">QAHE Limited · Higher Education | West Midlands, UK</div>
+      <div class="timeline-body">
+        Leading project management activities within a higher education delivery environment, overseeing student-facing programmes and institutional initiatives.
+        <ul class="timeline-highlights">
+          <li>Managed the Cultural Diversity and Inclusivity Programme across 7 countries with 500+ participants</li>
+          <li>Delivered programme reporting, stakeholder communications, and governance documentation</li>
+          <li>Coordinated cross-functional teams and external partners to meet programme milestones</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2020 – 2022</div>
+      <div class="timeline-role">Data Analyst</div>
+      <div class="timeline-company">Excelerate LLC · Data Analytics</div>
+      <div class="timeline-body">
+        Designed and delivered data analytics projects supporting business intelligence, performance reporting, and strategic decision-making for clients across multiple sectors.
+        <ul class="timeline-highlights">
+          <li>Built interactive dashboards and automated reports using Power BI and SQL</li>
+          <li>Cleaned, transformed, and modelled datasets for analytical consumption</li>
+          <li>Presented insights and recommendations directly to business stakeholders</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2018 – 2020</div>
+      <div class="timeline-role">Project Manager — International Enterprise Systems</div>
+      <div class="timeline-company">ITSS-Global · Enterprise IT | West Africa</div>
+      <div class="timeline-body">
+        Led multi-country enterprise systems delivery projects across four West African nations, managing distributed teams and coordinating government and institutional stakeholders.
+        <ul class="timeline-highlights">
+          <li>Delivered projects in Burkina Faso, Sierra Leone, Gambia, and Guinea concurrently</li>
+          <li>Implemented PRINCE2 governance principles across all project workstreams</li>
+          <li>Navigated complex cross-cultural and multi-jurisdictional delivery environments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2016 – 2018</div>
+      <div class="timeline-role">Project Coordinator</div>
+      <div class="timeline-company">Fairbridge Consulting · Project Management Consulting</div>
+      <div class="timeline-body">
+        Provided project coordination support across consulting engagements, building foundational skills in project planning, stakeholder management, and client reporting.
+        <ul class="timeline-highlights">
+          <li>Maintained project documentation including risk logs, action registers, and highlight reports</li>
+          <li>Facilitated stakeholder meetings and contributed to lessons-learned reviews</li>
+          <li>Supported multi-workstream delivery under senior project managers</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-label">Insights & Writing</div>
+  <h2 class="section-heading">Thoughts on <em>delivery,</em> data, and leadership</h2>
+  <p class="section-sub">Articles exploring project management practice, data analytics, and lessons from international delivery.</p>
+
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-cover slate">
+        <span class="blog-cover-deco">P2</span>
+        <span class="blog-category">Project Management</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">May 2025</div>
+        <h3>Why PRINCE2 Practitioner Still Matters in an Agile World</h3>
+        <p>The myth that structured governance and agile delivery are incompatible — and why the best PMs know how to use both.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover teal">
+        <span class="blog-cover-deco">🌍</span>
+        <span class="blog-category">International Delivery</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">March 2025</div>
+        <h3>Managing Projects Across Four Countries: What I Learned in West Africa</h3>
+        <p>Practical lessons from coordinating enterprise systems delivery across Burkina Faso, Sierra Leone, Gambia, and Guinea.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover gold">
+        <span class="blog-cover-deco">📊</span>
+        <span class="blog-category">Data Analytics</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">February 2025</div>
+        <h3>From Data to Decision: Building Dashboards That Actually Get Used</h3>
+        <p>Why most BI dashboards fail to drive action — and the design principles that make the difference.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover warm">
+        <span class="blog-cover-deco">🎯</span>
+        <span class="blog-category">Career & Development</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">January 2025</div>
+        <h3>How to Commercialise Your PRINCE2 Certification Before Landing a PM Role</h3>
+        <p>Ten practical strategies for certified practitioners who want to build income and credibility while still job-searching.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover forest">
+        <span class="blog-cover-deco">🏥</span>
+        <span class="blog-category">Public Sector</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">December 2024</div>
+        <h3>What NHS Digital Transformation Really Needs From Project Managers</h3>
+        <p>Reflections on the unique governance, stakeholder, and delivery challenges facing project managers in NHS digital programmes.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover deep">
+        <span class="blog-cover-deco">✍</span>
+        <span class="blog-category">Best Practice</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">November 2024</div>
+        <h3>Writing a Supporting Statement That Actually Gets You Shortlisted</h3>
+        <p>The STAR format, person specification mirroring, and the common mistakes that cost candidates interviews in the public sector.</p>
+        <div class="blog-read">Read Article</div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover warm">
+        <span class="blog-cover-deco">PM</span>
+        <span class="blog-category">Project Management</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">May 2026 · Medium</div>
+        <h3>I Want to Tell You About a Project That Nearly Broke Me</h3>
+        <p>The PRINCE2 vs Agile debate that keeps hijacking project rooms — and why it's always been the wrong argument to have.</p>
+        <a href="https://medium.com/@onyebuchiaja/i-want-to-tell-you-about-a-project-that-nearly-broke-me-1310c5e0c3d9" target="_blank" class="blog-read">Read Article</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="blog-cover teal">
+        <span class="blog-cover-deco">✦</span>
+        <span class="blog-category">Mentorship</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-date">June 2026 · Medium</div>
+        <h3>A Junior PM I Was Mentoring Messaged Me Last Month, Mid-Panic</h3>
+        <p>PRINCE2 doesn't teach you a new way to manage projects. It gives a name and structure to instincts you've already built.</p>
+        <a href="https://medium.com/@onyebuchiaja/a-junior-pm-i-was-mentoring-messaged-me-last-month-mid-panic-8667568ad779" target="_blank" class="blog-read">Read Article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-heading">Open to <em>conversations</em></h2>
+  <p class="section-sub">Whether you have a project that needs structure, a team that needs data, or simply want to connect — reach out.</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <span class="c-icon">✉️</span>
+      <h4>Email</h4>
+      <a href="mailto:onyebuchiaja@gmail.com">onyebuchiaja@gmail.com</a>
+    </div>
+    <div class="contact-card">
+      <span class="c-icon">💼</span>
+      <h4>LinkedIn</h4>
+      <a href="https://www.linkedin.com/in/onyebuchi-aja" target="_blank">linkedin.com/in/onyebuchi-aja</a>
+    </div>
+    <div class="contact-card">
+      <span class="c-icon">📍</span>
+      <h4>Location</h4>
+      <p>West Midlands, United Kingdom<br />Full right to work in UK</p>
+    </div>
+  </div>
+
+  <div class="contact-bottom">
+    <button onclick="openModal()" class="btn-primary">Send a Message</button>
+    <a href="https://www.linkedin.com/in/onyebuchi-aja" target="_blank" class="btn-outline">View LinkedIn</a>
+  </div>
+</section>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modalForm">
+      <div class="modal-eyebrow">Get In Touch</div>
+      <h3 id="modalTitle">Send a Message</h3>
+      <p>Reach out with a question, collaboration idea, suggestion, or complaint — I'll get back to you promptly.</p>
+      <form onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="msg-name">Name</label>
+            <input type="text" id="msg-name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="msg-email">Email</label>
+            <input type="email" id="msg-email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="msg-type">Message Type</label>
+          <select id="msg-type">
+            <option value="General Enquiry">General Enquiry</option>
+            <option value="Collaboration">Collaboration</option>
+            <option value="Suggestion">Suggestion</option>
+            <option value="Complaint">Complaint</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg-message">Message</label>
+          <textarea id="msg-message" placeholder="Write your message here…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <span class="success-icon">✓</span>
+      <h4>Message Sent</h4>
+      <p>Your email client has been opened with your message. Thank you for reaching out — I'll be in touch soon.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('contactModal').classList.add('open');
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('contactModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('contactModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+  function submitForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('msg-name').value.trim();
+    const email = document.getElementById('msg-email').value.trim();
+    const type = document.getElementById('msg-type').value;
+    const message = document.getElementById('msg-message').value.trim();
+    const subject = encodeURIComponent(type + ' from ' + name);
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Type: ' + type + '\n\n' +
+      'Message:\n' + message
+    );
+    window.location.href = 'mailto:onyebuchiaja@gmail.com?subject=' + subject + '&body=' + body;
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Onyebuchi "Frank" Aja</strong> · Project Manager & Data Analyst · West Midlands, UK · All rights reserved.</p>
+</footer>
+
+</body>
+</html>
